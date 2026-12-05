@@ -190,11 +190,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---- Foto com moldura dourada ---- */
 .foto {
   position: relative;
-  width: 132px;
-  height: 132px;
+  width: 156px;
+  aspect-ratio: 3 / 4; /* mesmo formato da foto (retrato) */
   margin: 0 auto;
   padding: 3px;
-  border-radius: 50%;
+  border-radius: 26px;
   background: var(--gradiente-ouro);
   box-shadow: 0 10px 40px rgba(var(--ouro-rgb), 0.25);
 }
@@ -202,7 +202,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .foto__img {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: 23px;
   object-fit: cover;
   border: 4px solid var(--cartao);
   background: var(--superficie);
