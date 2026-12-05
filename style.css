@@ -262,7 +262,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .acoes {
   display: flex;
   justify-content: center;
-  gap: 30px;
+  gap: clamp(12px, 5vw, 30px);
   padding: 26px 16px 10px;
 }
 
