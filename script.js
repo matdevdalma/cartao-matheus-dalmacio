@@ -9,6 +9,8 @@ const TEXTOS = {
     cargo: 'Motorista Executivo',
     local: 'Rio de Janeiro',
     ligar: 'Ligar',
+    pix: 'Copiar Pix',
+    copiado: 'Pix copiado!',
     apresentacao: 'Atendimento personalizado com conforto, pontualidade e discrição para quem busca viagens tranquilas e um serviço de alto padrão.',
     servicos: 'Serviços',
     s1: 'Traslados para aeroportos e hotéis',
@@ -32,6 +34,8 @@ const TEXTOS = {
     cargo: 'Executive Driver',
     local: 'Rio de Janeiro',
     ligar: 'Call',
+    pix: 'Copy Pix',
+    copiado: 'Pix copied!',
     apresentacao: 'Personalized service with comfort, punctuality and discretion for those who want a smooth ride and a high-end experience.',
     servicos: 'Services',
     s1: 'Airport and hotel transfers',
@@ -101,6 +105,40 @@ botoesIdioma.forEach(b => b.addEventListener('click', () => {
   localStorage.setItem('idioma', b.dataset.lang);
   aplicarIdioma(b.dataset.lang);
 }));
+
+/* ---------- Copiar chave Pix ---------- */
+function copiarTexto(texto) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(texto);
+  }
+  // Plano B para navegadores antigos ou página aberta sem https
+  const campo = document.createElement('textarea');
+  campo.value = texto;
+  campo.setAttribute('readonly', '');
+  campo.style.position = 'fixed';
+  campo.style.opacity = '0';
+  document.body.appendChild(campo);
+  campo.select();
+  document.execCommand('copy');
+  campo.remove();
+  return Promise.resolve();
+}
+
+document.querySelectorAll('.js-pix').forEach(botao => {
+  const rotulo = botao.querySelector('.js-pix-rotulo');
+  let espera;
+  botao.addEventListener('click', () => {
+    copiarTexto(botao.dataset.chave).then(() => {
+      rotulo.textContent = TEXTOS[idioma].copiado;
+      botao.classList.add('acao--ok');
+      clearTimeout(espera);
+      espera = setTimeout(() => {
+        rotulo.textContent = TEXTOS[idioma].pix;
+        botao.classList.remove('acao--ok');
+      }, 2000);
+    });
+  });
+});
 
 /* ---------- Início: usa o que foi salvo, senão o idioma do celular ---------- */
 const salvo = localStorage.getItem('idioma');

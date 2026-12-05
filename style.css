@@ -274,6 +274,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--texto-suave);
 }
 
+/* O Pix é um <button>: tira o visual padrão do navegador */
+button.acao { background: none; border: 0; padding: 0; }
+.acao--ok { color: var(--ouro-texto); }
+.acao--ok .acao__icone { border-color: var(--ouro); }
+
 .acao__icone {
   width: 58px;
   height: 58px;
