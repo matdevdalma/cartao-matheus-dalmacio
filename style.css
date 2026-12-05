@@ -19,7 +19,7 @@
   --ouro-rgb: 184, 153, 90;
   --sobre-ouro: #14110a;
   --brilho-topo: rgba(40, 150, 105, 0.24);
-  --pontos: rgba(201, 164, 92, 0.16);
+  --pontos: rgba(var(--ouro-rgb), 0.4);
   --sombra: 0 20px 60px rgba(0, 0, 0, 0.6);
   --vidro: rgba(255, 255, 255, 0.06);
   color-scheme: dark;
@@ -39,7 +39,7 @@
   --ouro-rgb: 166, 132, 67;
   --sobre-ouro: #14110a;
   --brilho-topo: rgba(40, 150, 105, 0.16);
-  --pontos: rgba(138, 106, 43, 0.22);
+  --pontos: rgba(var(--ouro-rgb), 0.45);
   --sombra: 0 20px 60px rgba(10, 40, 28, 0.15);
   --vidro: rgba(255, 255, 255, 0.6);
   color-scheme: light;
