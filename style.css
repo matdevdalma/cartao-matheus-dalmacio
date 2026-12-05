@@ -1,42 +1,50 @@
 /* =========================================================
    1. CORES — modo escuro (padrão) e modo claro
-   Para mudar o dourado, mexa em --ouro e --ouro-claro.
+   Paleta: verde-esmeralda + latão.
+   Para mudar o destaque, mexa em --ouro, --ouro-claro,
+   --ouro-escuro e --ouro-rgb (mesma cor de --ouro em R, G, B).
    ========================================================= */
 :root,
 [data-theme="dark"] {
-  --fundo-pagina: #060708;
-  --cartao: #0e0f12;
-  --superficie: #16181d;
-  --texto: #f4efe4;
-  --texto-suave: #a19c92;
-  --linha: rgba(232, 207, 149, 0.14);
-  --ouro: #c9a45c;
-  --ouro-claro: #ecd6a0;
-  --ouro-texto: #d9b874;
-  --brilho-topo: rgba(201, 164, 92, 0.22);
-  --sombra: 0 20px 60px rgba(0, 0, 0, 0.55);
+  --fundo-pagina: #030907;
+  --cartao: #08130f;
+  --superficie: #0f1f19;
+  --texto: #f1eee4;
+  --texto-suave: #98a69e;
+  --linha: rgba(214, 190, 130, 0.14);
+  --ouro: #b8995a;
+  --ouro-claro: #e6d39a;
+  --ouro-escuro: #7f6533;
+  --ouro-texto: #d2b673;
+  --ouro-rgb: 184, 153, 90;
+  --sobre-ouro: #14110a;
+  --brilho-topo: rgba(40, 150, 105, 0.24);
+  --sombra: 0 20px 60px rgba(0, 0, 0, 0.6);
   --vidro: rgba(255, 255, 255, 0.06);
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --fundo-pagina: #e7e1d5;
-  --cartao: #fbf8f2;
-  --superficie: #f2ece1;
-  --texto: #1a1a1d;
-  --texto-suave: #6b665d;
-  --linha: rgba(138, 106, 43, 0.18);
-  --ouro: #b38b45;
-  --ouro-claro: #d9bb7c;
-  --ouro-texto: #8a6a2b;
-  --brilho-topo: rgba(201, 164, 92, 0.28);
-  --sombra: 0 20px 60px rgba(80, 60, 20, 0.15);
+  --fundo-pagina: #dde5df;
+  --cartao: #f9faf6;
+  --superficie: #eef2ec;
+  --texto: #0e1f18;
+  --texto-suave: #56665e;
+  --linha: rgba(127, 101, 51, 0.18);
+  --ouro: #a68443;
+  --ouro-claro: #d8bf80;
+  --ouro-escuro: #75592a;
+  --ouro-texto: #7a5e26;
+  --ouro-rgb: 166, 132, 67;
+  --sobre-ouro: #14110a;
+  --brilho-topo: rgba(40, 150, 105, 0.16);
+  --sombra: 0 20px 60px rgba(10, 40, 28, 0.15);
   --vidro: rgba(255, 255, 255, 0.6);
   color-scheme: light;
 }
 
 :root {
-  --gradiente-ouro: linear-gradient(135deg, var(--ouro-claro), var(--ouro) 55%, #9c7a3c);
+  --gradiente-ouro: linear-gradient(135deg, var(--ouro-claro), var(--ouro) 55%, var(--ouro-escuro));
   --raio: 18px;
   --fonte-titulo: "Cormorant Garamond", Georgia, serif;
   --fonte-texto: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -160,7 +168,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .tema__icone--sol { stroke: var(--texto-suave); transition: fill 0.25s, stroke 0.25s; }
 
-.chave button[aria-pressed="true"] .tema__icone { fill: #17140d; stroke: #17140d; }
+.chave button[aria-pressed="true"] .tema__icone { fill: var(--sobre-ouro); stroke: var(--sobre-ouro); }
 .chave button[aria-pressed="true"] .tema__icone:not(.tema__icone--sol) { stroke: none; }
 
 /* ---- Foto com moldura dourada ---- */
@@ -172,7 +180,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 3px;
   border-radius: 50%;
   background: var(--gradiente-ouro);
-  box-shadow: 0 10px 40px rgba(201, 164, 92, 0.25);
+  box-shadow: 0 10px 40px rgba(var(--ouro-rgb), 0.25);
 }
 
 .foto__img {
@@ -267,9 +275,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .acao--destaque .acao__icone {
   border: 0;
   background: var(--gradiente-ouro);
-  box-shadow: 0 8px 24px rgba(201, 164, 92, 0.35);
+  box-shadow: 0 8px 24px rgba(var(--ouro-rgb), 0.35);
 }
-.acao--destaque .acao__icone svg { fill: #17140d; }
+.acao--destaque .acao__icone svg { fill: var(--sobre-ouro); }
 
 .acao:hover .acao__icone { border-color: var(--ouro); transform: translateY(-2px); }
 .acao:active .acao__icone { transform: scale(0.92); }
@@ -422,16 +430,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 16px;
   border-radius: 14px;
   background: var(--gradiente-ouro);
-  color: #17140d;
+  color: var(--sobre-ouro);
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.3px;
-  box-shadow: 0 10px 28px rgba(201, 164, 92, 0.3);
+  box-shadow: 0 10px 28px rgba(var(--ouro-rgb), 0.3);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .botao-whats svg { width: 20px; height: 20px; fill: currentColor; }
-.botao-whats:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(201, 164, 92, 0.4); }
+.botao-whats:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(var(--ouro-rgb), 0.4); }
 .botao-whats:active { transform: scale(0.98); }
 
 .assinatura {

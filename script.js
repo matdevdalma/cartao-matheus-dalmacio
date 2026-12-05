@@ -64,7 +64,7 @@ let idioma = 'pt';
 /* ---------- Tema ---------- */
 function aplicarTema(tema) {
   raiz.dataset.theme = tema;
-  corBarra.content = tema === 'dark' ? '#0b0c0f' : '#f6f2ea';
+  corBarra.content = tema === 'dark' ? '#08130f' : '#f9faf6';
   botoesTema.forEach(b => {
     b.setAttribute('aria-pressed', b.dataset.tema === tema);
     const rotulo = b.dataset.tema === 'light' ? TEXTOS[idioma].temaClaro : TEXTOS[idioma].temaEscuro;
