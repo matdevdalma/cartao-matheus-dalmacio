@@ -275,7 +275,26 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 /* O Pix é um <button>: tira o visual padrão do navegador */
-button.acao { background: none; border: 0; padding: 0; }
+button.acao {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+button.acao.acao--ok { color: var(--ouro-texto); }
+
+/* Sem o retângulo cinza que o celular desenha ao tocar */
+.acao { -webkit-tap-highlight-color: transparent; }
+button.acao:focus { outline: none; }
+button.acao:focus-visible .acao__icone { border-color: var(--ouro); }
 .acao--ok { color: var(--ouro-texto); }
 .acao--ok .acao__icone { border-color: var(--ouro); }
 
