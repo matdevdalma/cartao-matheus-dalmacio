@@ -8,9 +8,8 @@ const TEXTOS = {
   pt: {
     cargo: 'Motorista Executivo',
     local: 'Rio de Janeiro',
-    ligar: 'Ligar',
+    ligar: 'Ligar / salvar',
     pix: 'Copiar Pix',
-    salvar: 'Salvar contato',
     copiado: 'Pix copiado!',
     apresentacao: 'Atendimento personalizado com conforto, pontualidade e discrição para quem busca viagens tranquilas e um serviço de alto padrão.',
     servicos: 'Serviços',
@@ -34,9 +33,8 @@ const TEXTOS = {
   en: {
     cargo: 'Executive Driver',
     local: 'Rio de Janeiro',
-    ligar: 'Call',
+    ligar: 'Call / save',
     pix: 'Copy Pix',
-    salvar: 'Save contact',
     copiado: 'Pix copied!',
     apresentacao: 'Personalized service with comfort, punctuality and discretion for those who want a smooth ride and a high-end experience.',
     servicos: 'Services',
